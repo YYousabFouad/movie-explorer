@@ -1,19 +1,30 @@
 {
   "name": "movie-explorer-community",
   "version": "1.0.0",
-  "description": "Static HTML5 and Tailwind CSS frontend foundation for the Movie Explorer Community platform.",
+  "description": "React and Tailwind CSS frontend for the Movie Explorer Community platform.",
   "private": true,
   "type": "module",
   "scripts": {
-    "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
-    "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
-    "check:css": "tailwindcss -i ./src/input.css -o - --minify | node -e \"import fs from 'node:fs'; if (fs.readFileSync(0, 'utf8').trimEnd() !== fs.readFileSync('dist/output.css', 'utf8').trimEnd()) { console.error('dist/output.css is out of date. Run npm run build:css.'); process.exit(1); }\"",
-    "check:js": "node --check src/js/dom.js && node --check src/js/validation.js && node --check src/js/models.js && node --check src/js/views.js && node --check src/js/controllers.js && node --check src/js/app.js && node --check src/js/main.js",
-    "test": "node --test tests/main.test.js",
-    "check": "npm run check:js && npm run check:css && npm test"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm test && npm run build"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.1.0",
-    "tailwindcss": "^4.1.0"
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
